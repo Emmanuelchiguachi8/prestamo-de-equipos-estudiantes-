@@ -1,0 +1,56 @@
+@startuml prestamosequipos
+class Usuario{
+    - idUsuario: int 
+    - nombre: string 
+    - email: string
+    - estadoCuenta: string
+    + solicitarPrestamo():void 
+    + devolverequipo(): void
+
+}
+
+class Administrador {
+  + registrarEquipo():void
+  + aprobarSolicitud(): void
+  + rechazarSolicitud(): void
+}
+
+class estudiante{
+    + consultardisponibilidad():void
+}
+
+class equipo{
+    - idEquipo: int
+    - tipo: string
+    - estado: string
+    - especificaciones:string
+    + actualizarEstado():void
+    
+}
+
+class Prestamo{
+    - idPrestamo: int
+    - fechaIncio: date 
+    - fechaFinal: date
+    - estado: string
+    + calcularMulta():void
+
+}
+
+class notificaciones {
+    - idNotificacion: int
+    - mensaje: string
+    + enviar():void
+}
+
+Usuario <|-- Administrador
+Usuario <|-- Estudiante
+Equipo "1" -- "0..*" Prestamo
+Prestamo "1" -- "1" Estudiante
+Prestamo "1" -- "1" Administrador
+Prestamo "1" -- "0..*" Notificacion
+
+
+
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml prestamosequipos
+
+left to right direction 
+actor "Estudiante" as est
+actor "administrador" as admin 
+actor "notificaciones" as notif 
+
+rectangle "plataforma de prestamo de equipos tecnologicos"{
+    usecase "registrar equipos disponibles" as UC1
+    usecase "Solicitar prestamo en linea" as UC2
+    usecase "Aprobar o rechazar las solicitudes" as UC3
+    usecase "Notificar aprobacion/rechazo" as UC4
+    usecase "Generar recordatorios automaticos" as UC5
+    usecase "Aplicar multas por retraso" as UC6
+    usecase "Bloquear prestamos o usuarios morosos" as UC7
+}
+
+est --> UC2
+
+admin --> UC1
+admin --> UC3
+UC3 --> UC4
+notif --> UC5
+notif --> UC6
+UC6 --> UC7
+
+@enduml
